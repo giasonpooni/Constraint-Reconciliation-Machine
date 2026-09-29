@@ -2,6 +2,14 @@
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
 
+## Notation Systems and this instrument
+
+**Notation Systems develops evidence-backed industrial intelligence and computational instrumentation: domain expertise and observations become declared, inspectable work rather than unqualified generated output.** Its domain identities remain **PAYLOAD** (physical operations, facilities, materials and logistics, including Caravan), **LANDSHARK** (land/site and spatial constraints), and **TRADEWIND** (contracts, prices and exposure). PayloadOS/ESM retain governed industrial evidence and state; Dossier Services packages scoped service outputs.
+
+This repository owns **reconciliation against explicitly declared constraints**. [Notations Systems Terminal (NET)](https://github.com/giasonpooni/Notations-Systems-Terminal) coordinates investigations and bounded operations; it does not absorb this kernel or invent its constraints. Manufacturing, robotics, materials, GIS/remote sensing, DSP and analytics are workload families, not assertions that every adapter exists. Cartesian Graphics is the firm's games/graphics/physics/simulation label; 1792 is the first major game-production reference workload, not evidence that these constraints hold in a physical plant.
+
+The shared direction is **expert input → reviewed specification → typed work → candidate result → observations and checks → separately authorized integration/release**. Keep original estimates, corrected results, source evidence, operation, execution and verification identities distinct. Logical domain containers are not OS security sandboxes. General expertise capture and dependency-aware rebuilding remain development targets; no new CLI, authority, numerical method or integration is installed by this README. Existing APIs, licences and the precise limits below remain authoritative. Evaluate reuse by accepted, integrated work and measured human effort, cost, rework and domain-specific validation.
+
 [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
 
 **Reconciliation of estimated states against declared constraints, with uncertainty
