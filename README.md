@@ -1,26 +1,18 @@
-# Constraint-Based State Reconciliation
+# Notations State Recompiler
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
+**Reconcile a candidate estimate against declared exact affine constraints, retaining the original state and correction diagnostics.**
 
-## Notation Systems and this instrument
+[Run](#run) · [Contract](docs/AFFINE_EXACT.md) · [Limits](#scope-and-mandate) · [Research profile](#research-profile)
 
-**Notation Systems develops evidence-backed industrial intelligence and computational instrumentation: domain expertise and observations become declared, inspectable work rather than unqualified generated output.** Its domain identities remain **PAYLOAD** (physical operations, facilities, materials and logistics, including Caravan), **LANDSHARK** (land/site and spatial constraints), and **TRADEWIND** (contracts, prices and exposure). PayloadOS/ESM retain governed industrial evidence and state; Dossier Services packages scoped service outputs.
+## Notation Systems
 
-This repository owns **reconciliation against explicitly declared constraints**. [Notations Systems Terminal (NET)](https://github.com/giasonpooni/Notations-Systems-Terminal) coordinates investigations and bounded operations; it does not absorb this kernel or invent its constraints. Manufacturing, robotics, materials, GIS/remote sensing, DSP and analytics are workload families, not assertions that every adapter exists. Cartesian Graphics is the firm's games/graphics/physics/simulation label; 1792 is the first major game-production reference workload, not evidence that these constraints hold in a physical plant.
+**Frontier Tooling and Instrumentation for Digital Futures.** We develop computational instruments and operational tooling connecting scientific methods, specialized computation and human expertise.
 
-The shared direction is **expert input → reviewed specification → typed work → candidate result → observations and checks → separately authorized integration/release**. Keep original estimates, corrected results, source evidence, operation, execution and verification identities distinct. Logical domain containers are not OS security sandboxes. General expertise capture and dependency-aware rebuilding remain development targets; no new CLI, authority, numerical method or integration is installed by this README. Existing APIs, licences and the precise limits below remain authoritative. Evaluate reuse by accepted, integrated work and measured human effort, cost, rework and domain-specific validation.
+[Notations Systems Terminal](https://github.com/giasonpooni/Notations-Systems-Terminal) composes supported investigations without absorbing this kernel. State estimation, constraint declaration, evidence admission and verification remain separate responsibilities. Cartesian Graphics develops interactive worlds, simulation technology and digital IP with separate creative state and approval. [Organization profile](https://github.com/giasonpooni/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/PUBLIC_POSITIONING.md).
 
-[Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+## Current status
 
-**Reconciliation of estimated states against declared constraints, with uncertainty
-propagation and correction diagnostics.**
-
-**Current status: one executable bounded reference operation:**
-`cbsr.affine-exact.v1`. A standard-library Python kernel reconciles a supplied
-estimate and full covariance against explicitly declared exact linear equalities.
-It retains the raw candidate and returns a replayable receipt with correction,
-pre/post residuals and covariance, feasibility, conditioning, and a declared
-normalized-residual hold policy. It is not a general fusion engine or a plant.
+One executable bounded reference operation: **`cbsr.affine-exact.v1`**. A standard-library Python kernel reconciles a supplied estimate and full covariance against explicitly declared exact linear equalities. Its replayable receipt retains correction, pre/post residuals and covariance, feasibility, conditioning and a declared normalized-residual hold policy. It is not a general fusion engine, arbitrary compiler or plant model.
 
 ## Reconciliation workflow
 
@@ -37,11 +29,7 @@ flowchart TD
     Retained --> Receipt
 ```
 
-Solid arrows show the bounded local operation. An accepted receipt records
-correction and pre/post residuals; it does not prove the declared law physically
-true. The incoming candidate remains visible in every receipt, and execution,
-numerical-result and output-state identities remain distinct. See the
-[Instrumentation diagram atlas](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/DIAGRAMS.md).
+Solid arrows show the local operation. An accepted receipt does not prove the law physically true. The original candidate remains visible; execution, numerical result and output state have distinct identities.
 
 ## Run
 
@@ -51,97 +39,62 @@ python -m cbsr < examples/affine_exact.json
 python -m pytest -q
 ```
 
-The fixture reconciles `[62, 41]` kg with covariance `diag(4, 4)` against the
-declared law `x_1 + x_2 = 100` kg. The accepted result is `[60.5, 39.5]`, covariance
-`[[2, -2], [-2, 2]]`, correction `[-1.5, -1.5]`, and normalized residual `1.125`.
-CLI exit codes are `0` accepted, `3` held/refused (receipt on stdout), and `2`
-malformed contract (error on stderr). Consumers must inspect status.
+The fixture reconciles `[62, 41]` kg with covariance `diag(4, 4)` against `x_1 + x_2 = 100` kg. It returns `[60.5, 39.5]`, covariance `[[2, -2], [-2, 2]]`, correction `[-1.5, -1.5]` and normalized residual `1.125`.
+
+Exit codes: `0` accepted; `3` held/refused with a stdout receipt; `2` malformed contract with a stderr error. Consumers must inspect status.
 
 ```python
 from cbsr import reconcile_affine_exact
 
-receipt = reconcile_affine_exact(request)  # request contract: examples/affine_exact.json
+receipt = reconcile_affine_exact(request)  # examples/affine_exact.json
 if receipt["status"] == "accepted":
     estimate = receipt["reconciled"]["estimate"]
 ```
 
-See [the operation contract](docs/AFFINE_EXACT.md) for authority, identity,
-numeric restrictions, and exact-arithmetic versus encoded-output guarantees.
+See [the operation contract](docs/AFFINE_EXACT.md) for exact arithmetic versus encoded-output guarantees.
 
 ## Scope and mandate
 
-Within Notation Systems' computational instrumentation stack, this component
-reconciles an estimated state with declared physical or structural constraints.
-The repository name is method-neutral: covariance weighting is the implemented
-first formulation, not the definition of the component.
-
-The retained invariant states:
-
 > projection enforces declared constraints. it does not invent them.
 
-A constraint declaration must remain distinguishable from evidence supporting
-that constraint. Satisfying a declared constraint alone does not establish
-physical validity, measurement accuracy, or a stability certificate.
+A constraint declaration remains distinguishable from evidence supporting it. Satisfaction alone establishes neither physical validity, measurement accuracy nor stability.
 
-Only exact affine declarations are implemented. Uncertain coefficients, uncertain
-right-hand sides, inequality constraints, nonlinear reconciliation, automatic
-constraint discovery, sensor timing/frame conversion, acquisition, evidence
-admission, and stability certification are unsupported. Unknown cross-covariance
-is refused; a complete matrix and explicit policy are required.
+Only exact affine declarations are implemented. Uncertain coefficients/right-hand sides, inequalities, nonlinear reconciliation, automatic constraint discovery, clock/frame conversion, acquisition, admission and stability certification are unsupported. Unknown cross-covariance is refused; a complete matrix and explicit policy are required.
 
-The implementation uses exact rational arithmetic over strictly typed finite
-binary64 inputs, limited to 16 state coordinates and 16 constraint rows. It does
-not coerce booleans/strings, symmetrize input covariance, clip eigenvalues, add
-jitter, or infer independence. Nonzero uncertainty lost during float output
-encoding is refused. Exact nullspaces remain distinct from numerical underflow.
+The kernel uses exact rational arithmetic over strictly typed finite binary64 inputs, limited to 16 state coordinates and 16 constraint rows. It does not coerce booleans/strings, symmetrize covariance, clip eigenvalues, add jitter or infer independence. Nonzero uncertainty lost during float output encoding is refused. Exact nullspaces remain distinct from numerical underflow.
 
-`affine-uncertain-reconciliation` and `nonlinear-local-reconciliation` remain
-proposed capability names, not executable operations.
+`affine-uncertain-reconciliation` and `nonlinear-local-reconciliation` are proposed names, not executable operations.
 
 ## Relationship to the instrumentation stack
 
-These are responsibility boundaries. A caller can bind an upstream result by
-supplying its ID and SHA-256; CBSR retains the claim but does not independently
-authenticate a source it has not received. Replay/admission verification belongs
-to the calling workbench and evidence system.
+Data Intake retains source material. GSIE supplies candidate estimates. CBSR applies declared reconciliation. Compute Runtime and NET coordinate supported execution/inspection; SET owns separate evaluation; ESM/State Ledger governs evidence admission; visualization projects supplied state.
 
-| Component | Responsibility |
-| --- | --- |
-| [Provenance-Preserving Data Acquisition](https://github.com/giasonpooni/Provenance-Preserving-Data-Acquisition) | Acquire source material while retaining source identity, lineage, and explicit missingness. |
-| [Evidence and State Management](https://github.com/giasonpooni/Evidence-and-State-Management) | Retain and govern evidence, versioned state, admission, and releases. |
-| [Scientific Computation Runtime](https://github.com/giasonpooni/Scientific-Computation-Runtime) | Specify, dispatch, and record scientific computations. |
-| Constraint-Based State Reconciliation | Execute bounded exact-affine correction against caller-declared constraints. |
-| [Geometric State Inference Engine](https://github.com/giasonpooni/Geometric-State-Inference-Engine) | Estimate state and uncertainty before optional reconciliation. |
-| [State Estimation Evaluation Testbed](https://github.com/giasonpooni/State-Estimation-Evaluation-Testbed) | Evaluate state reconstruction and degradation scenarios. |
-| [Geospatial State Visualization](https://github.com/giasonpooni/Geospatial-State-Visualization) | Present geographic and temporal state for inspection. |
-| [Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal) | Provide the existing environment for operating, inspecting, and replaying instruments. |
+A caller can supply an upstream ID and SHA-256. Retaining that claim does not authenticate unseen source bytes. Replay/admission verification remains with the caller and evidence system. These role boundaries do not establish live adapters.
 
 ## Identity and compatibility
 
-This repository was previously named **Lattice Calibration Module**
-(`Lattice-Calibration-Module`). The descriptive name changes its presentation
-and current repository location; it does not redefine retained scientific records.
+Current repository: `Notations-State-Recompiler`. Former names include `Constraint-Based-State-Reconciliation` and `Lattice-Calibration-Module`. Existing `cbsr`, `invariant-corpus-v1`, `lattice.constraints`, `var.local-estimate`, corpus citation, NET / `net` / `ciw` and historical pins remain intact.
 
-The `invariant-corpus-v1` schema, `lattice.constraints` invariant,
-`var.local-estimate` coordinate, and corpus citation are retained as declared.
-Repository naming does not rewrite evidence identities, operation identities,
-execution records, verification identities, or historical runtime pins.
+## Research profile
+
+**Question:** when does enforcing a declared constraint improve an estimate, and when must correction be held? The exact-affine specimen makes covariance effects, residuals, singular directions and representation limits explicit.
+
+Compare reference behavior and counterexamples before performance. An affine tangent constraint must not silently become a global nonlinear constraint. Test reductions and compositions against the same law, covariance, boundary conditions and acceptance rule. Cross-provider agreement does not establish that the physical law is appropriate.
+
+[Shared research protocol](https://github.com/giasonpooni/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md). New language/CUDA backends and automated telemetry require separate implementation. This documentation changes no runtime, tests, licence, permissions or release state and reports no new qualification.
 
 ## Repository contents
 
-- [Executable operation contract](docs/AFFINE_EXACT.md)
-- [Runnable exact-affine fixture](examples/affine_exact.json)
-- [Pinned cross-instrument validation sources](validation/cross-instrument-pins.json)
+- [Executable contract](docs/AFFINE_EXACT.md)
+- [Runnable fixture](examples/affine_exact.json)
+- [Pinned validation sources](validation/cross-instrument-pins.json)
 - [Invariant corpus](validation/invariant-corpus-v1.json)
-- [Corpus citation and interpretation](docs/invariant-corpus-cite-v1.md)
+- [Corpus interpretation](docs/invariant-corpus-cite-v1.md)
 - [License](LICENSE)
 
 ## Cross-instrument validation
 
-The test suite compares live pinned FSRT mass-balance and camera/gauge kernels
-with the same caller-declared affine systems. It also compares a declared affine
-tangent law with GTE's Jacobian at an on-circle basepoint, and verifies that the
-tangent line is **not** promoted to a global circle constraint.
+The suite compares pinned FSRT mass-balance and camera/gauge kernels on the same declared affine systems. It also compares a tangent law with GTE's Jacobian at an on-circle basepoint, checking that the tangent line is not promoted to a global circle constraint.
 
 ```sh
 CBSR_FSRT_REPO=/absolute/path/to/pinned-fsrt \
@@ -149,7 +102,4 @@ CBSR_GTE_REPO=/absolute/path/to/pinned-gte \
 python -m pytest -q
 ```
 
-These four comparisons skip when paths are absent. When supplied, a mismatched
-revision, tracked modification, or fixture hash fails. Hosted CI explicitly
-checks out both pins and runs the comparisons; it does not claim the providers'
-full suites are green. Provider implementations are not copied into this package.
+The four comparisons skip without paths. When supplied, wrong revisions, tracked modifications or fixture hashes fail. Existing hosted CI checks out both pins; this does not claim either provider's full suite is green. Implementations are not copied into this package.
