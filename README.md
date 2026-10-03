@@ -4,11 +4,25 @@
 
 [Run](#run) · [Contract](docs/AFFINE_EXACT.md) · [Limits](#scope-and-mandate) · [Research profile](#research-profile)
 
-## Notation Systems
+## Organization
+
+**Notation Systems Inc** is the parent organization: a scientific computing and systems engineering company developing computational instruments, software and interactive environments for understanding and building physical and virtual systems.
+
+The company's development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation and execution, from materials and machines to interactive worlds.
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games, graphics, world building, interactive environments and gameplay simulation. |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication and production systems. |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials and simulation. |
+
+**Repository role:** Constraint Based State Reconciliation contributes a bounded affine constraint reconciliation instrument to **Notations Laboratories**. It supports broader modelling and state estimation development by retaining corrections, uncertainty and diagnostics. Declared constraints need supporting evidence; a reconciled state does not establish physical validity or authorize execution.
+
+## Instrument role
 
 **Frontier Tooling and Instrumentation for Digital Futures.** We develop computational instruments and operational tooling connecting scientific methods, specialized computation and human expertise.
 
-[Notations Systems Terminal](https://github.com/giasonpooni/Notations-Systems-Terminal) composes supported investigations without absorbing this kernel. State estimation, constraint declaration, evidence admission and verification remain separate responsibilities. Cartesian Graphics develops interactive worlds, simulation technology and digital IP with separate creative state and approval. [Organization profile](https://github.com/giasonpooni/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/PUBLIC_POSITIONING.md).
+[Notations Systems Terminal](https://github.com/atomtrapping/Notations-Systems-Terminal) composes supported investigations without absorbing this kernel. State estimation, constraint declaration, evidence admission and verification remain separate responsibilities. Notations Gaming develops interactive worlds, simulation technology and digital IP with separate creative state and approval. [Current organization](#organization).
 
 ## Current status
 
@@ -81,7 +95,7 @@ Current repository: `Notations-State-Recompiler`. Former names include `Constrai
 
 Compare reference behavior and counterexamples before performance. An affine tangent constraint must not silently become a global nonlinear constraint. Test reductions and compositions against the same law, covariance, boundary conditions and acceptance rule. Cross-provider agreement does not establish that the physical law is appropriate.
 
-[Shared research protocol](https://github.com/giasonpooni/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md). New language/CUDA backends and automated telemetry require separate implementation. This documentation changes no runtime, tests, licence, permissions or release state and reports no new qualification.
+[Historical research protocol](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/b41b84922d4963a9206202029afd1e78b9451f9c/RESEARCH_PROGRAMME.md). New language/CUDA backends and automated telemetry require separate implementation. This documentation changes no runtime, tests, licence, permissions or release state and reports no new qualification.
 
 ## Repository contents
 

@@ -14,12 +14,12 @@ jobs:
           path: cbsr
       - uses: actions/checkout@v4
         with:
-          repository: giasonpooni/Fluid-State-Reconstruction-Testbed
+          repository: atomtrapping/Notations-FlowState
           ref: 56a2bea58ad2657e5aacf0181fe2d0b982b09f3b
           path: fsrt
       - uses: actions/checkout@v4
         with:
-          repository: giasonpooni/Geometric-Telemetry-Engine
+          repository: atomtrapping/Notations-Telemetry-Engine
           ref: 2caabae87e467c61904df376271e6b50e36008eb
           path: gte
       - uses: actions/setup-python@v5
