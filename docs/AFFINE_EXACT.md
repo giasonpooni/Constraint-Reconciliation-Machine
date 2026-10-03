@@ -51,7 +51,7 @@ solution and the delivered binary64 state have different closure guarantees:
 acceptance may retain a nonzero encoded residual, as in `3*x=1`. Held/refused
 receipts preserve the candidate without an output-state identity. These gates
 neither verify source assertions nor issue an admission or fault-isolation
-decision. See the [Instrumentation diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
+decision. See the [Instrumentation diagram atlas](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/DIAGRAMS.md).
 
 ## Request
 
