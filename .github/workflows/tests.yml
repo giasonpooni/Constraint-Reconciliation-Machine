@@ -17,11 +17,21 @@ jobs:
           repository: atomtrapping/Notations-FlowState
           ref: 56a2bea58ad2657e5aacf0181fe2d0b982b09f3b
           path: fsrt
+      - name: Require read access to the pinned private telemetry provider
+        env:
+          CIW_PROVIDER_READ_TOKEN: ${{ secrets.CIW_PROVIDER_READ_TOKEN }}
+        run: |
+          if [ -z "$CIW_PROVIDER_READ_TOKEN" ]; then
+            echo "::error::CIW_PROVIDER_READ_TOKEN must grant read access to Notations-Telemetry-Engine for the pinned comparisons. Fork pull requests do not receive repository secrets."
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           repository: atomtrapping/Notations-Telemetry-Engine
           ref: 2caabae87e467c61904df376271e6b50e36008eb
           path: gte
+          token: ${{ secrets.CIW_PROVIDER_READ_TOKEN }}
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
