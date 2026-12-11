@@ -1,4 +1,4 @@
-# Notations State Recompiler
+# Constraint Reconciliation Machine
 
 **Reconcile a candidate estimate against declared exact affine constraints, retaining the original state and correction diagnostics.**
 
